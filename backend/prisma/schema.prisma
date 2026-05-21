@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  COLABORADOR
+}
+
+enum LeadStatus {
+  NOVO_LEAD
+  EM_ATENDIMENTO
+  PROPOSTA_ENVIADA
+  FECHADO
+  PERDIDO
+}
+
+enum PipelineStatus {
+  CARTEIRA
+  FUNIL_GERAL
+}
+
+enum ContractStatus {
+  SEM_CONTRATO
+  CONTRATO_FECHADO
+  CONTRATO_ASSINADO
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(COLABORADOR)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  leads     Lead[]   @relation("LeadOwner")
+  createdLeads Lead[] @relation("LeadCreator")
+  tasks     Task[]
+}
+
+model Lead {
+  id              String         @id @default(cuid())
+  name            String
+  phone           String
+  document        String?
+  origin          String?
+  city            String?
+  caseType        String
+  status          LeadStatus     @default(NOVO_LEAD)
+  pipeline        PipelineStatus @default(CARTEIRA)
+
+  value           Decimal?       @db.Decimal(12, 2)
+  payment         String?
+  notes           String?
+
+  ownerId         String
+  owner           User           @relation("LeadOwner", fields: [ownerId], references: [id])
+
+  createdById     String
+  createdBy       User           @relation("LeadCreator", fields: [createdById], references: [id])
+
+  createdAt       DateTime       @default(now())
+  deadlineAt      DateTime
+  movedToGeneralAt DateTime?
+
+  contractStatus  ContractStatus @default(SEM_CONTRATO)
+  contractSignedAt DateTime?
+
+  documents       Document[]
+  tasks           Task[]
+
+  updatedAt       DateTime       @updatedAt
+}
+
+model Document {
+  id          String   @id @default(cuid())
+  leadId      String
+  lead        Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  filename    String
+  originalName String
+  mimeType    String
+  size        Int
+  type        String   @default("DOCUMENTO")
+  createdAt   DateTime @default(now())
+}
+
+model Task {
+  id        String   @id @default(cuid())
+  title     String
+  dueDate   DateTime?
+  done      Boolean  @default(false)
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  leadId    String?
+  lead      Lead?    @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+}

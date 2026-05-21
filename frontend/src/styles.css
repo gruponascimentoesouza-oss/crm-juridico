@@ -1,0 +1,80 @@
+*{box-sizing:border-box}
+:root{
+  --bg:#f5f7fb;
+  --dark:#071527;
+  --dark2:#0e2847;
+  --panel:#fff;
+  --text:#101828;
+  --muted:#667085;
+  --line:#e4e7ec;
+  --gold:#c9a227;
+  --primary:#0b4db3;
+  --green:#067647;
+  --orange:#b54708;
+  --red:#b42318;
+}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{border:0;border-radius:10px;padding:10px 13px;cursor:pointer}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white}
+textarea{min-height:90px;resize:vertical}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#071527,#0e2847);padding:24px}
+.login-card{width:100%;max-width:420px;background:white;border-radius:22px;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.logo-box{width:62px;height:62px;border-radius:16px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;margin-bottom:15px}
+.login-card h1{margin:0 0 8px}
+.login-card p{color:var(--muted)}
+.login-card label{display:block;margin-top:14px;font-weight:700;font-size:13px}
+.primary{background:var(--dark2);color:white}
+.secondary{background:#eef2f6;color:var(--dark2)}
+.danger{background:#fee4e2;color:var(--red)}
+.full{width:100%;margin-top:18px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:270px;background:var(--dark);color:white;padding:22px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:44px;height:44px;border-radius:12px;background:var(--gold);color:#111;display:flex;align-items:center;justify-content:center;font-weight:900}
+.brand span{display:block;color:#cbd5e1;font-size:12px;margin-top:3px}
+.nav{display:flex;flex-direction:column;gap:8px}
+.nav button{background:transparent;color:#cbd5e1;text-align:left}
+.nav button.active,.nav button:hover{background:#16375f;color:white}
+.logout{margin-top:auto;background:#1e3a5f;color:white}
+.main{flex:1;padding:24px;overflow:auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}
+.top h2{margin:0 0 5px}
+.top p{margin:0;color:var(--muted)}
+.user-pill{background:white;border:1px solid var(--line);border-radius:999px;padding:10px 12px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 18px rgba(16,24,40,.04)}
+.card span{color:var(--muted);font-size:13px}
+.card strong{display:block;font-size:26px;margin-top:8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.toolbar{display:grid;grid-template-columns:1fr 180px auto;gap:10px;margin-bottom:12px}
+.table{overflow:auto;background:white;border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{padding:13px;border-bottom:1px solid var(--line);font-size:14px;text-align:left}
+th{background:#f8fafc;color:#475467}
+.badge{display:inline-flex;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:800;background:#eef2f6;color:#344054}
+.green{background:#dcfae6;color:var(--green)}
+.orange{background:#fef0c7;color:var(--orange)}
+.red{background:#fee4e2;color:var(--red)}
+.blue{background:#dbeafe;color:#1d4ed8}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;justify-content:space-between;gap:12px;background:white}
+.item small{display:block;color:var(--muted);margin-top:4px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid label{font-weight:700;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:12px}
+.column{background:white;border:1px solid var(--line);border-radius:18px;padding:13px;min-height:360px}
+.column h3{font-size:15px;margin:0 0 10px}
+.kanban-card{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal{width:100%;max-width:860px;max-height:92vh;overflow:auto;background:white;border-radius:22px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.modal-head h3{margin:0}
+.hidden{display:none}
+@media(max-width:900px){
+  .app{flex-direction:column}
+  .sidebar{width:100%}
+  .grid-2,.form-grid,.toolbar,.kanban{grid-template-columns:1fr}
+  .top{flex-direction:column}
+}
